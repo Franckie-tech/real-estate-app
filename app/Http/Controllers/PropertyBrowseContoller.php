@@ -35,10 +35,6 @@ class PropertyBrowseContoller extends Controller
         $query->where('price', '<=', $request->max_price);
     }
 
-    // Filter by bedrooms
-    if ($request->filled('bedrooms')) {
-        $query->where('bedrooms', '>=', $request->bedrooms);
-    }
 
     $properties = $query->paginate(12);
 

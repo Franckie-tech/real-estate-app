@@ -66,13 +66,13 @@
                                 <div class="card-body">
                                     {{-- Property Details --}}
                                     <p class="mb-2">
-                                        <strong>📍 Location:</strong> {{ $visit->property->location }}
+                                        <strong> Location:</strong> {{ $visit->property->location }}
                                     </p>
                                     <p class="mb-2">
-                                        <strong>💰 Price:</strong> {{ number_format($visit->property->price) }} TZS
+                                        <strong> Price:</strong> {{ number_format($visit->property->price) }} TZS
                                     </p>
                                     <p class="mb-3">
-                                        <strong>🏠 Type:</strong> {{ ucfirst($visit->property->property_type ?? 'N/A') }}
+                                        <strong> Type:</strong> {{ ucfirst($visit->property->property_type ?? 'N/A') }}
                                     </p>
 
                                     <hr>
@@ -80,10 +80,10 @@
                                     {{-- Visit Schedule --}}
                                     <h6 class="text-muted">Visit Schedule</h6>
                                     <p class="mb-1">
-                                        <strong>📅 Date:</strong> {{ \Carbon\Carbon::parse($visit->visit_date)->format('l, F j, Y') }}
+                                        <strong> Date:</strong> {{ \Carbon\Carbon::parse($visit->visit_date)->format('l, F j, Y') }}
                                     </p>
                                     <p class="mb-3">
-                                        <strong>⏰ Time:</strong> {{ $visit->visit_time ? \Carbon\Carbon::parse($visit->visit_time)->format('g:i A') : 'Flexible' }}
+                                        <strong> Time:</strong> {{ $visit->visit_time ? \Carbon\Carbon::parse($visit->visit_time)->format('g:i A') : 'Flexible' }}
                                     </p>
 
                                     {{-- Your Message --}}
@@ -99,11 +99,11 @@
                                     <hr>
                                     <h6 class="text-muted">Property Owner</h6>
                                     <p class="mb-1">
-                                        <strong>👤 Name:</strong> {{ $visit->property->owner->name }}
+                                        <strong> Name:</strong> {{ $visit->property->owner->name }}
                                     </p>
                                     @if($visit->status === 'CONFIRMED' && $visit->property->owner->phone_number)
                                         <p class="mb-0">
-                                            <strong>📞 Phone:</strong> {{ $visit->property->owner->phone_number }}
+                                            <strong> Phone:</strong> {{ $visit->property->owner->phone_number }}
                                         </p>
                                     @endif
 
@@ -111,15 +111,15 @@
                                     <hr>
                                     @if($visit->status === 'PENDING')
                                         <div class="alert alert-warning small mb-0">
-                                            ⏳ Waiting for owner's approval
+                                             Waiting for owner's approval
                                         </div>
                                     @elseif($visit->status === 'CONFIRMED')
                                         <div class="alert alert-success small mb-0">
-                                            ✅ Your visit has been confirmed! The owner is expecting you.
+                                             Your visit has been confirmed! The owner is expecting you.
                                         </div>
                                     @else
                                         <div class="alert alert-danger small mb-0">
-                                            ❌ This visit request was declined
+                                             This visit request was declined
                                         </div>
                                     @endif
                                 </div>
@@ -129,7 +129,7 @@
                                     <div class="d-flex gap-2">
                                         {{-- View Property Button --}}
                                         <a href="{{ route('properties.show', $visit->property) }}" class="btn btn-primary flex-fill">
-                                            👁️ View Property
+                                             View Property
                                         </a>
 
                                         {{-- WhatsApp Contact (if confirmed) --}}
@@ -137,7 +137,7 @@
                                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $visit->property->owner->phone_number) }}?text=Hi!%20This%20is%20regarding%20my%20scheduled%20visit%20for:%0A📍%20{{ urlencode($visit->property->title) }}%0A📅%20{{ urlencode(\Carbon\Carbon::parse($visit->visit_date)->format('F j, Y')) }}" 
                                                target="_blank" 
                                                class="btn btn-success flex-fill">
-                                                💬 Contact Owner
+                                                 Contact Owner
                                             </a>
                                         @endif
 
@@ -148,7 +148,7 @@
                                                 <button type="submit" 
                                                         class="btn btn-danger w-100" 
                                                         onclick="return confirm('Are you sure you want to cancel this visit?')">
-                                                    ❌ Cancel Visit
+                                                     Cancel Visit
                                                 </button>
                                             </form>
                                         @endif

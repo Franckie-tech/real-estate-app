@@ -5,7 +5,10 @@
     .login-container {
         min-height: 100vh;
         display: flex;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
         position: relative;
         overflow: hidden;
     }
@@ -17,14 +20,8 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
-        background-size: 50px 50px;
-        animation: moveBackground 20s linear infinite;
-    }
-
-    @keyframes moveBackground {
-        0% { transform: translate(0, 0); }
-        100% { transform: translate(50px, 50px); }
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(2px);
     }
 
     .login-wrapper {
@@ -70,7 +67,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(102, 126, 234, 0.15);
+        background: rgba(0, 0, 0, 0.15);
     }
 
     .brand-logo {
@@ -344,7 +341,7 @@
             {{-- Left Side - Login Form --}}
             <div class="login-left">
                 <div class="brand-logo">
-                    <div class="brand-icon">🏡</div>
+                    <div class="brand-icon"></div>
                     <div class="brand-text">
                         <h1>Makazi</h1>
                         <p>Find Your Dream Home</p>
@@ -410,7 +407,7 @@
                             <input type="checkbox" name="remember" style="cursor: pointer;">
                             Remember me
                         </label>
-                        <a href="#" style="font-size: 14px; color: #667eea; text-decoration: none; font-weight: 600;">
+                        <a href="{{ route('password.request') }}" style="font-size: 14px; color: #667eea; text-decoration: none; font-weight: 600;">
                             Forgot password?
                         </a>
                     </div>

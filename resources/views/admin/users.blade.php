@@ -126,6 +126,7 @@
                             <th class="text-left py-4 px-4 font-semibold text-gray-700">Name</th>
                             <th class="text-left py-4 px-4 font-semibold text-gray-700">Email</th>
                             <th class="text-left py-4 px-4 font-semibold text-gray-700">Role</th>
+                            <th class="text-left py-4 px-4 font-semibold text-gray-700">Status</th>
                             <th class="text-left py-4 px-4 font-semibold text-gray-700">Joined</th>
                             <th class="text-center py-4 px-4 font-semibold text-gray-700">Actions</th>
                         </tr>
@@ -169,29 +170,52 @@
                                 @endif
                             </td>
                             <td class="py-4 px-4">
+                                @if(isset($user->is_blocked) && $user->is_blocked)
+                                    <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold">
+                                        <i class="bi bi-x-circle"></i> Blocked
+                                    </span>
+                                @else
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                                        <i class="bi bi-check-circle"></i> Active
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="py-4 px-4">
                                 <p class="text-gray-600 text-sm">{{ $user->created_at->format('M d, Y') }}</p>
                             </td>
                             <td class="py-4 px-4">
-                                <div class="flex items-center justify-center gap-2">
-                                    {{-- View Details --}}
-                                    <button onclick="showUserDetails({{ $user->id }})" 
-                                            class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-semibold">
-                                        <i class="bi bi-eye"></i> View
-                                    </button>
+                                <div class="flex items-center justify-center gap-2 flex-wrap">
+                                    {{-- Block/Unblock Button --}}
+                                    @if($user->id !== auth()->id() && $user->role !== 'admin')
+                                        @if(isset($user->is_blocked) && $user->is_blocked)
+                                            {{-- Unblock Button --}}
+                                            <form action="{{ route('admin.users.unblock', $user) }}" method="POST" class="inline">
+                                                @csrf
+                                                <button type="submit" 
+                                                        class="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-semibold">
+                                                    <i class="bi bi-unlock"></i> Unblock
+                                                </button>
+                                            </form>
+                                        @else
+                                            {{-- Block Button --}}
+                                            <form action="{{ route('admin.users.block', $user) }}" method="POST" class="inline">
+                                                @csrf
+                                                <button type="submit" 
+                                                        onclick="return confirm('Are you sure you want to block this user?')"
+                                                        class="px-3 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors text-sm font-semibold">
+                                                    <i class="bi bi-lock"></i> Block
+                                                </button>
+                                            </form>
+                                        @endif
+                                    @endif
                                     
-                                    {{-- Reset Password --}}
-                                    <button onclick="resetPassword({{ $user->id }})" 
-                                            class="px-3 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors text-sm font-semibold">
-                                        <i class="bi bi-key"></i> Reset
-                                    </button>
-                                    
-                                    {{-- Delete User (if not current user) --}}
-                                    @if($user->id !== auth()->id())
+                                    {{-- Delete User (if not current user and not admin) --}}
+                                    @if($user->id !== auth()->id() && $user->role !== 'admin')
                                     <form action="{{ route('admin.users.delete', $user) }}" method="POST" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" 
-                                                onclick="return confirm('Are you sure you want to delete this user?')"
+                                                onclick="return confirm('Are you sure you want to delete this user? This action cannot be undone!')"
                                                 class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm font-semibold">
                                             <i class="bi bi-trash"></i> Delete
                                         </button>
@@ -202,7 +226,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" class="py-12 text-center">
+                            <td colspan="7" class="py-12 text-center">
                                 <div class="flex flex-col items-center">
                                     <i class="bi bi-people text-6xl text-gray-300 mb-4"></i>
                                     <p class="text-gray-500 text-lg">No users found</p>
@@ -216,18 +240,4 @@
         </div>
     </div>
 </div>
-
-{{-- User Details Modal (Simple) --}}
-<script>
-function showUserDetails(userId) {
-    alert('User ID: ' + userId + '\nFull details feature coming soon!');
-}
-
-function resetPassword(userId) {
-    if(confirm('Reset password for this user? They will need to use password recovery.')) {
-        // You'll need to create this route
-        window.location.href = '/admin/users/' + userId + '/reset-password';
-    }
-}
-</script>
 @endsection

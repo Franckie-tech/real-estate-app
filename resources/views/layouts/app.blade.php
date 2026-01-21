@@ -162,13 +162,19 @@
                                     <span class="font-medium">Settings</span>
                                 </a>
                                 
-                                @if(auth()->user()->role === 'admin')
-                                    <a href="{{ route('admin.dashboard') }}" 
-                                       class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-purple-50 transition-all">
-                                        <i class="bi bi-shield-lock text-purple-600"></i>
-                                        <span class="font-medium">Admin Panel</span>
-                                    </a>
-                                @endif
+                                @php
+    // Safe check for admin role, case-insensitive
+    $userRole = strtolower(auth()->user()->role ?? '');
+@endphp
+
+@if($userRole === 'admin')
+    <a href="{{ route('admin.dashboard') }}" 
+       class="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-purple-50 transition-all">
+        <i class="bi bi-shield-lock text-purple-600"></i>
+        <span class="font-medium">Admin Panel</span>
+    </a>
+@endif
+
                                 
                                 <hr class="my-2 border-gray-200">
                                 

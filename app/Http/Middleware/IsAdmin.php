@@ -14,16 +14,17 @@ class IsAdmin
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next)
-    {
-        if(!Auth::check() || Auth::user()->role !== 'admin'){
-            abort(403, 'Unauthorized');
+   public function handle(Request $request, Closure $next)
+{
+    // Get the role safely and lowercase it
+    $userRole = strtolower(Auth::user()->role ?? '');
 
-        }
-
-        return $next($request);
+    if (!Auth::check() || $userRole !== 'admin') {
+        abort(403, 'Unauthorized');
     }
 
+    return $next($request);
+}
 
 
 

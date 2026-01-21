@@ -129,7 +129,7 @@
         </div>
 
         {{-- Total Users --}}
-        <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl p-6 text-white shadow-xl stat-card card-hover animate-fadeInUp delay-300">
+        <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl p-6 text-white shadow-xl stat-card card-hover animate-fadeInUp delay-300 cursor-pointer" onclick="window.location.href='{{ route('admin.users.index') }}'">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-purple-100 text-sm font-semibold mb-1">Total Users</p>
@@ -139,6 +139,9 @@
                     <i class="bi bi-people text-3xl"></i>
                 </div>
             </div>
+            <p class="text-purple-100 text-xs mt-2">
+                <i class="bi bi-arrow-right-circle"></i> Click to manage users
+            </p>
         </div>
     </div>
 
@@ -345,16 +348,20 @@
         {{-- USERS TAB --}}
         <div id="content-users" class="tab-content hidden">
             <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
-                <div class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-6">
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-6 flex justify-between items-center">
                     <h5 class="text-2xl font-bold text-white flex items-center">
                         <i class="bi bi-people-fill mr-3"></i>
                         All Users
                     </h5>
+                    <a href="{{ route('admin.users.index') }}" 
+                       class="px-6 py-3 bg-white text-purple-600 rounded-xl hover:bg-purple-50 transition-colors font-semibold shadow-lg">
+                        <i class="bi bi-gear-fill mr-2"></i> Manage All Users
+                    </a>
                 </div>
                 
                 <div class="p-8">
                     @php
-                        $users = \App\Models\User::all();
+                        $users = \App\Models\User::limit(10)->get();
                     @endphp
                     
                     @if($users->isEmpty())
@@ -373,20 +380,64 @@
                                         <th class="text-left py-4 px-4 font-semibold text-gray-700">Name</th>
                                         <th class="text-left py-4 px-4 font-semibold text-gray-700">Email</th>
                                         <th class="text-left py-4 px-4 font-semibold text-gray-700">Role</th>
+                                        <th class="text-left py-4 px-4 font-semibold text-gray-700">Status</th>
                                         <th class="text-left py-4 px-4 font-semibold text-gray-700">Joined</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-100">
                                     @foreach($users as $user)
                                     <tr>
-                                        <td class="py-4 px-4 font-semibold text-gray-800">{{ $user->name }}</td>
+                                        <td class="py-4 px-4">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                                                </div>
+                                                <span class="font-semibold text-gray-800">{{ $user->name }}</span>
+                                            </div>
+                                        </td>
                                         <td class="py-4 px-4 text-gray-600">{{ $user->email }}</td>
-                                        <td class="py-4 px-4 text-gray-600">{{ ucfirst($user->role ?? 'N/A') }}</td>
+                                        <td class="py-4 px-4">
+                                            @if($user->role === 'admin')
+                                                <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-shield-check"></i> Admin
+                                                </span>
+                                            @elseif($user->role === 'owner')
+                                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-house-check"></i> Owner
+                                                </span>
+                                            @elseif($user->role === 'agent')
+                                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-briefcase"></i> Agent
+                                                </span>
+                                            @else
+                                                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-person"></i> User
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="py-4 px-4">
+                                            @if(isset($user->is_blocked) && $user->is_blocked)
+                                                <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-x-circle"></i> Blocked
+                                                </span>
+                                            @else
+                                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
+                                                    <i class="bi bi-check-circle"></i> Active
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td class="py-4 px-4 text-gray-600">{{ $user->created_at->format('d M, Y') }}</td>
                                     </tr>
                                     @endforeach
                                 </tbody>
                             </table>
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            <a href="{{ route('admin.users.index') }}" 
+                               class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:from-purple-700 hover:to-pink-700 transition-all font-semibold shadow-lg">
+                                <i class="bi bi-arrow-right-circle mr-2"></i> View All Users & Manage
+                            </a>
                         </div>
                     @endif
                 </div>
